@@ -22,7 +22,8 @@ FROM_EMAIL=Same_as_SMTPuser/Your_Gmail
 OTP_PEPPER=749d0bdc1db43b4ea0621004cb3148177f704126f1a877ee1c8618a6334660a3
 ```
 <br>
-📝Note: Put Your Gmail address in SMTP_USER that will be used as OTP simulation mail or simply sender email address. Same will be applied for FROM_EMAIL. 
+📝Note: Put Your Gmail address in SMTP_USER that will be used as OTP simulation mail or simply sender email address. Same will be applied for FROM_EMAIL. Then put your Gmail app password as SMTP_PASS.,<br>
+**[not the Gmail account password; Go to settings, turn on 2FA & then search for "App Password". You will see it appears at the top. Tap on it and create a password. Name the app as 'Gmail' and then it will generate 6 digits of letter codes. Copy it and paste it as SMTP_PASS. That's it! This is your App password]
 <br>
 
 <br>
@@ -44,4 +45,11 @@ Status: Running
 <br>
 
 <br>
-3️⃣ Excellent! Our Server has started running successfully and it's working as backend. Now keep the terminal session running and open another terminal session. Don't quit or close the terminal. On the other terminal, 
+3️⃣ Excellent! Our Server has started running successfully and it's working as backend. Now keep the terminal session running and open another terminal session. Don't quit or close the terminal. On the other terminal, write down the following command to request an OTP mail 📥. It will send the verification code email to our receiver/receipent inbox.
+
+```
+curl -X POST http://127.0.0.1:3000/api/otp/request \
+-H "Content-Type: application/json" \
+-d '{"email":"Receipent_gmail.com"}'
+```
+>📝Note: Put Receiver Gmail as Receipent in the "Receipent_gmail.com".
